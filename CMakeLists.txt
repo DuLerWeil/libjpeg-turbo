@@ -662,6 +662,13 @@ if(WITH_TURBOJPEG)
 
     add_executable(tjexample tjexample.c)
     target_link_libraries(tjexample turbojpeg)
+
+    if(ANDROID_NDK)
+      target_include_directories(turbojpeg
+              INTERFACE
+              $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+              $<INSTALL_INTERFACE:include>)
+    endif()
   endif()
 
   if(ENABLE_STATIC)
@@ -682,6 +689,13 @@ if(WITH_TURBOJPEG)
     target_link_libraries(tjbench-static turbojpeg-static)
     if(UNIX)
       target_link_libraries(tjbench-static m)
+    endif()
+
+    if(ANDROID_NDK)
+      target_include_directories(turbojpeg
+              INTERFACE
+              $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+              $<INSTALL_INTERFACE:include>)
     endif()
   endif()
 endif()
